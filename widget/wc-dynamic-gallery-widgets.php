@@ -27,7 +27,7 @@ class Widgets extends \WP_Widget
 
 	function widget($args, $instance) {		
 		$title      = empty($instance['title']) ? '' : apply_filters('widget_title', $instance['title']);
-		$product_id = empty($instance['product_id']) ? '' : $instance['product_id'];
+		$product_id = empty($instance['product_id']) ? '' : absint( $instance['product_id'] );
 
 		echo $args['before_widget'];
 
@@ -44,7 +44,7 @@ class Widgets extends \WP_Widget
 	function update( $new_instance, $old_instance ) {
 		$instance               = $old_instance;
 		$instance['title']      = strip_tags( $new_instance['title'] );
-		$instance['product_id'] = $new_instance['product_id'];
+		$instance['product_id'] = empty( $new_instance['product_id'] ) ? '' : absint( $new_instance['product_id'] );
 		return $instance;
 
 	}
@@ -69,7 +69,7 @@ class Widgets extends \WP_Widget
         </p>
 		<p>
           	<label for="<?php echo $this->get_field_id('product_id'); ?>"><?php _e( 'Product ID', 'woocommerce-dynamic-gallery' ); ?> :
-            	<input style="width: 100px;" id="<?php echo $this->get_field_id('product_id'); ?>" name="<?php echo $this->get_field_name('product_id'); ?>" type="number" value="<?php echo $product_id; ?>" />
+            	<input style="width: 100px;" id="<?php echo $this->get_field_id('product_id'); ?>" name="<?php echo $this->get_field_name('product_id'); ?>" type="number" value="<?php echo esc_attr( $product_id ); ?>" />
           	</label>
           	<br>
           	<span class="description"><?php echo __( 'Leave empty for use ID of current product is showing on frontend', 'woocommerce-dynamic-gallery' ); ?></span>

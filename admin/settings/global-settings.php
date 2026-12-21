@@ -128,6 +128,10 @@ class Global_Panel extends FrameWork\Admin_UI
 	/* Process when clean on deletion option is un selected */
 	/*-----------------------------------------------------------------------------------*/
 	public function after_save_settings() {
+		if ( ! isset( $_POST['bt_save_settings'] ) && ! isset( $_POST['bt_reset_settings'] ) ) return;
+
+		check_admin_referer( 'save_settings_' . $this->plugin_name );
+
 		if ( isset( $_POST['bt_save_settings'] ) && isset( $_POST[WOO_DYNAMIC_GALLERY_PREFIX.'reset_galleries_activate'] ) ) {
 			delete_option( WOO_DYNAMIC_GALLERY_PREFIX.'reset_galleries_activate' );
 			\A3Rev\WCDynamicGallery\Functions::reset_products_galleries_activate();			

@@ -555,10 +555,10 @@ class Preview
 								var idx = $(".a3dg-image img").attr("idx");';
 								
                                 if(count($imgs) <= 1 ){
-                                    $script_colorbox .= '$(".gallery_product_'.$post->ID.'").colorbox({open:true, maxWidth:"100%" });';
+                                    $script_colorbox .= '$("#gallery_'.$post->ID.' .gallery_product_'.$post->ID.'").colorbox({photo:true, open:true, maxWidth:"100%" });';
 									$script_fancybox .= '$.fancybox.open(';
                                 }else{
-                                    $script_colorbox .= '$(".gallery_product_'.$post->ID.'").colorbox({rel:"gallery_product_'.$post->ID.'", maxWidth:"100%" }); $(".gallery_product_'.$post->ID.'_"+idx).colorbox({open:true, maxWidth:"100%" });';
+                                    $script_colorbox .= '$("#gallery_'.$post->ID.' .gallery_product_'.$post->ID.'").colorbox({photo:true, rel:"gallery_product_'.$post->ID.'", maxWidth:"100%" }); $("#gallery_'.$post->ID.' .gallery_product_'.$post->ID.'_"+idx).colorbox({photo:true, open:true, maxWidth:"100%" });';
 									$script_fancybox .= '$.fancybox.open([';
                                 }
 								

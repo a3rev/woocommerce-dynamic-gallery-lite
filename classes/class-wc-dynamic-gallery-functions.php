@@ -79,6 +79,20 @@ class Functions
 		return absint( $product_id );
 	}
 
+	// Published products, or any product the user can read. A variation follows its product
+	public static function can_view_product( $product_id ) {
+		if ( 'product_variation' === get_post_type( $product_id ) ) {
+			$product_id = wp_get_post_parent_id( $product_id );
+		}
+		if ( empty( $product_id ) || 'product' !== get_post_type( $product_id ) ) return false;
+
+		if ( post_password_required( $product_id ) ) {
+			return current_user_can( 'edit_post', $product_id );
+		}
+
+		return is_post_publicly_viewable( $product_id ) || current_user_can( 'read_post', $product_id );
+	}
+
 	public static function get_gallery_ids( $post_id = 0 ) {
 		$a3_dynamic_gallery_db_version = get_option( 'a3_dynamic_gallery_db_version', '1.0.0' );
 		if ( $post_id < 1 ) return array();

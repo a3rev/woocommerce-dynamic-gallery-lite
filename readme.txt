@@ -3,7 +3,7 @@ Contributors: a3rev, nguyencongtuan
 Tags: WooCommerce image gallery, WooCommerce, WooCommerce Product images, WooCommerce Product Gallery, WooCommerce Dynamic Gallery, Elementor WooCommerce Product Gallery, Elementor Product Gallery
 Requires at least: 6.0
 Tested up to: 7.0
-Stable tag: 3.6.2
+Stable tag: 3.6.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -137,6 +137,14 @@ You can use this plugin only when you have installed the WooCommerce plugin.
 
 
 == Changelog ==
+
+= 3.6.3 - 2026/12/21 =
+* This maintenance release has security hardening - please run this update now.
+* Security - Tightened input and permission checks on the settings pages, the gallery and the gallery widget
+* Security - Image captions are now cleaned and escaped in the gallery and the pop-up. Bold text and links in captions show in the gallery as before
+* Security - Hardened the bundled Fancybox and Colorbox pop-up scripts
+* Tweak - The bundled Fancybox script now has its own name and leaves the page to a Fancybox 3 that the theme loads
+* Tweak - The gallery shortcode, block and widget now show nothing for a product that the visitor can not view
 
 = 3.6.2 - 2026/11/19 =
 * This maintenance release has a security patch - please run this update now.
@@ -953,6 +961,9 @@ You can use this plugin only when you have installed the WooCommerce plugin.
 
 
 == Upgrade Notice ==
+
+= 3.6.3 =
+This maintenance release has security hardening - please run this update now.
 
 = 3.6.2 =
 This maintenance release has a security patch - please run this update now.

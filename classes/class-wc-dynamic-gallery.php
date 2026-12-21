@@ -24,10 +24,10 @@ class Main
 		$popup_gallery = get_option( WOO_DYNAMIC_GALLERY_PREFIX.'popup_gallery' );
 		if ( 'fb' == $popup_gallery ) {
 			wp_register_style( 'woocommerce_fancybox_styles', WOO_DYNAMIC_GALLERY_JS_URL . '/fancybox/jquery.fancybox.min.css', array(), '1.3.4' );
-			wp_register_script( 'fancybox', WOO_DYNAMIC_GALLERY_JS_URL . '/fancybox/jquery.fancybox'.$suffix.'.js', array( 'jquery' ), '1.3.4', true );
+			wp_register_script( 'a3-dgallery-fancybox', WOO_DYNAMIC_GALLERY_JS_URL . '/fancybox/jquery.fancybox'.$suffix.'.js', array( 'jquery' ), WOO_DYNAMIC_GALLERY_VERSION, true );
 		} elseif ( 'colorbox' == $popup_gallery  ) {
 			wp_register_style( 'a3_colorbox_style', WOO_DYNAMIC_GALLERY_JS_URL . '/colorbox/colorbox.css', array(), '1.4.4' );
-			wp_register_script( 'colorbox_script', WOO_DYNAMIC_GALLERY_JS_URL . '/colorbox/jquery.colorbox'.$suffix.'.js', array( 'jquery' ), '1.4.4', true );
+			wp_register_script( 'colorbox_script', WOO_DYNAMIC_GALLERY_JS_URL . '/colorbox/jquery.colorbox'.$suffix.'.js', array( 'jquery' ), WOO_DYNAMIC_GALLERY_VERSION, true );
 		}
 	}
 
@@ -43,8 +43,8 @@ class Main
 		wp_register_script( 'preview-gallery-script', WOO_DYNAMIC_GALLERY_JS_URL.'/galleries.js', array( 'jquery', 'thickbox' ), WOO_DYNAMIC_GALLERY_VERSION, true );
 		wp_register_script( 'a3-dgallery-script', WOO_DYNAMIC_GALLERY_JS_URL . '/mygallery/jquery.a3-dgallery.js', array( 'jquery' ), WOO_DYNAMIC_GALLERY_VERSION, true );
 
-		wp_register_script( 'fancybox', WOO_DYNAMIC_GALLERY_JS_URL . '/fancybox/jquery.fancybox'.$suffix.'.js', array( 'jquery' ), '1.3.4', true );
-		wp_register_script( 'colorbox_script', WOO_DYNAMIC_GALLERY_JS_URL . '/colorbox/jquery.colorbox'.$suffix.'.js', array( 'jquery' ), '1.4.4', true );
+		wp_register_script( 'a3-dgallery-fancybox', WOO_DYNAMIC_GALLERY_JS_URL . '/fancybox/jquery.fancybox'.$suffix.'.js', array( 'jquery' ), WOO_DYNAMIC_GALLERY_VERSION, true );
+		wp_register_script( 'colorbox_script', WOO_DYNAMIC_GALLERY_JS_URL . '/colorbox/jquery.colorbox'.$suffix.'.js', array( 'jquery' ), WOO_DYNAMIC_GALLERY_VERSION, true );
 
 		wp_register_script( 'a3-dynamic-metabox-admin-script', WOO_DYNAMIC_GALLERY_JS_URL . '/a3.dynamic.metabox.admin' . $suffix . '.js', array( 'jquery', 'jquery-ui-core', 'jquery-ui-widget', 'jquery-ui-mouse', 'jquery-ui-sortable' ), WOO_DYNAMIC_GALLERY_VERSION );
 	}
@@ -61,7 +61,7 @@ class Main
 		$popup_gallery = get_option( WOO_DYNAMIC_GALLERY_PREFIX.'popup_gallery' );
 		if ($popup_gallery == 'fb') {
 			wp_enqueue_style( 'woocommerce_fancybox_styles' );
-			wp_enqueue_script( 'fancybox' );
+			wp_enqueue_script( 'a3-dgallery-fancybox' );
 		} elseif ($popup_gallery == 'colorbox') {
 			wp_enqueue_style( 'a3_colorbox_style' );
 			wp_enqueue_script( 'colorbox_script' );
@@ -70,7 +70,7 @@ class Main
 
 	public static function wc_dynamic_gallery_display( $product_id = 0, $is_shortcode = false ) {
 		$product_id = absint( Functions::get_current_product_id( $product_id ) );
-		if ( empty( $product_id ) ) return '';
+		if ( empty( $product_id ) || ( $is_shortcode && ! Functions::can_view_product( $product_id ) ) ) return '';
 		
 		$product = wc_get_product( $product_id );
 	?>
@@ -111,7 +111,7 @@ class Main
 
 		$main_dgallery       = array();
 		$ogrinal_product_id  = $product_id;
-		$product_id          .= '_' . rand( 100, 10000 );
+		$product_id          .= '_' . bin2hex( random_bytes( 6 ) );
 		$lightbox_class      = 'lightbox';
 		$thumbs_list_class	 = '';
 		$max_height          = 0;
@@ -153,7 +153,7 @@ class Main
 				}
 
 				$main_dgallery[$img_id] = array (
-						'caption_text' => $image_data->post_excerpt,
+						'caption_text' => wp_kses_post( $image_data->post_excerpt ),
 						'alt_text'     => $alt,
 						'thumb'        => array (
 								'url'        => $thumb_image_attribute[0],
@@ -446,6 +446,7 @@ class Main
 
 							$current_color_text = __('image {current} of {total}', 'woocommerce-dynamic-gallery' );
 							$current_color_text = '';
+							$colorbox_options = 'photo:true, title:function(){ return $(this).find("img").attr("data-caption"); }, ';
 
 							$script_colorbox .= '<script type="text/javascript">';
 							$script_fancybox .= '<script type="text/javascript">';
@@ -459,10 +460,10 @@ class Main
 								var idx = $("#gallery_'.$product_id.' .a3dg-image img").attr("idx");';
 
 							if ( count( $dgallery_ids ) <= 1 ) {
-								$script_colorbox .= '$(".gallery_product_'.$product_id.'").colorbox({ current:"'.$current_color_text.'", open:true, maxWidth:"100%" });';
+								$script_colorbox .= '$("#gallery_'.$product_id.' .gallery_product_'.$product_id.'").colorbox({ '.$colorbox_options.'current:"'.$current_color_text.'", open:true, maxWidth:"100%" });';
 								$script_fancybox .= '$.fancybox.open(';
 							} else {
-								$script_colorbox .= '$(".gallery_product_'.$product_id.'").colorbox({ current:"'.$current_color_text.'", rel:"gallery_product_'.$product_id.'", maxWidth:"100%" }); $(".gallery_product_'.$product_id.'_"+idx).colorbox({ current:"'.$current_color_text.'", open:true, maxWidth:"100%" });';
+								$script_colorbox .= '$("#gallery_'.$product_id.' .gallery_product_'.$product_id.'").colorbox({ '.$colorbox_options.'current:"'.$current_color_text.'", rel:"gallery_product_'.$product_id.'", maxWidth:"100%" }); $("#gallery_'.$product_id.' .gallery_product_'.$product_id.'_"+idx).colorbox({ '.$colorbox_options.'current:"'.$current_color_text.'", open:true, maxWidth:"100%" });';
 								$script_fancybox .= '$.fancybox.open([';
 							}
 
@@ -533,7 +534,7 @@ class Main
 								idx="'.$idx.'"
 								src="'.$image_thumb_url.'"
 								alt="'. esc_attr( $gallery_item['alt_text'] ).'"
-								data-caption="'. esc_attr( $gallery_item['caption_text'] ).'"
+								data-caption="'. htmlspecialchars( $gallery_item['caption_text'], ENT_QUOTES, 'UTF-8' ).'"
 								data-skip-lazy="true"
 								class="no-lazy skip-lazy wc_dgallery_image image'.$idx.'"
 								width="'.$thumb_width.'"
