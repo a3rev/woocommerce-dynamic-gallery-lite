@@ -74,6 +74,7 @@
 	
 	// Abstracting the HTML and event identifiers for easy rebranding
 	colorbox = 'colorbox',
+	dataKey = 'colorbox settings',
 	prefix = 'cbox',
 	boxElement = prefix + 'Element',
 	
@@ -191,7 +192,7 @@
 	// Assigns function results to their respective properties
 	function makeSettings() {
 		var i,
-			data = $.data(element, colorbox);
+			data = $.data(element, dataKey);
 		
 		if (data == null) {
 			settings = $.extend({}, defaults);
@@ -307,7 +308,7 @@
 			
 			if (settings.rel !== 'nofollow') {
 				$related = $('.' + boxElement).filter(function () {
-					var data = $.data(this, colorbox),
+					var data = $.data(this, dataKey),
 						relRelated;
 
 					if (data) {
@@ -446,7 +447,7 @@
 	function addBindings() {
 		function clickHandler(e) {
 			// only elements that colorbox was called on
-			if (!$.data(this, colorbox)) {
+			if (!$.data(this, dataKey)) {
 				return;
 			}
 			// ignore non-left-mouse-clicks and clicks modified with ctrl / command, shift, or alt.
@@ -545,7 +546,7 @@
 			}
 			
 			$this.each(function () {
-				$.data(this, colorbox, $.extend({}, $.data(this, colorbox) || defaults, options));
+				$.data(this, dataKey, $.extend({}, $.data(this, dataKey) || defaults, options));
 			}).addClass(boxElement);
 			
 			if ((typeof options.open === "function" && options.open.call($this)) || options.open) {
@@ -759,7 +760,7 @@
 						var src,
 							img,
 							i = $related[this],
-							data = $.data(i, colorbox);
+							data = $.data(i, dataKey);
 
 						if (data && data.href) {
 							src = data.href;
@@ -1025,7 +1026,7 @@
 		$([]).add($box).add($overlay).remove();
 		$box = null;
 		$('.' + boxElement)
-			.removeData(colorbox)
+			.removeData(dataKey)
 			.removeClass(boxElement);
 
 		$(document).off('click.'+prefix);

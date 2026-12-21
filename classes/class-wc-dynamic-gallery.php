@@ -410,14 +410,14 @@ class Main
 						beforeImageVisible: false
 					}
 				};
-				jQuery("#gallery_'.$product_id.'").adGallery(settings_defaults_'.$product_id.');
+				jQuery("#gallery_'.$product_id.'[a3-item]").adGallery(settings_defaults_'.$product_id.');
 			});
 
             </script>';
 
 			echo '<img style="width: 0px ! important; height: 0px ! important; display: none ! important; position: absolute;" src="'.WOO_DYNAMIC_GALLERY_IMAGES_URL . '/blank.gif">';
 
-			echo '<div id="gallery_'.$product_id.'"
+			echo '<div id="gallery_'.$product_id.'" a3-item="1"
 			class="a3-dgallery"
 			data-height_type="'. esc_attr( $gallery_height_type ).'"
 			data-show_navbar_control="'. esc_attr( $product_gallery_nav ) .'"
@@ -460,10 +460,10 @@ class Main
 								var idx = $("#gallery_'.$product_id.' .a3dg-image img").attr("idx");';
 
 							if ( count( $dgallery_ids ) <= 1 ) {
-								$script_colorbox .= '$("#gallery_'.$product_id.' .gallery_product_'.$product_id.'").colorbox({ '.$colorbox_options.'current:"'.$current_color_text.'", open:true, maxWidth:"100%" });';
+								$script_colorbox .= '$("#gallery_'.$product_id.' .gallery_product_'.$product_id.'[a3-item]").colorbox({ '.$colorbox_options.'current:"'.$current_color_text.'", open:true, maxWidth:"100%" });';
 								$script_fancybox .= '$.fancybox.open(';
 							} else {
-								$script_colorbox .= '$("#gallery_'.$product_id.' .gallery_product_'.$product_id.'").colorbox({ '.$colorbox_options.'current:"'.$current_color_text.'", rel:"gallery_product_'.$product_id.'", maxWidth:"100%" }); $("#gallery_'.$product_id.' .gallery_product_'.$product_id.'_"+idx).colorbox({ '.$colorbox_options.'current:"'.$current_color_text.'", open:true, maxWidth:"100%" });';
+								$script_colorbox .= '$("#gallery_'.$product_id.' .gallery_product_'.$product_id.'[a3-item]").colorbox({ '.$colorbox_options.'current:"'.$current_color_text.'", rel:"gallery_product_'.$product_id.'", maxWidth:"100%" }); $("#gallery_'.$product_id.' .gallery_product_'.$product_id.'_"+idx+"[a3-item]").colorbox({ '.$colorbox_options.'current:"'.$current_color_text.'", open:true, maxWidth:"100%" });';
 								$script_fancybox .= '$.fancybox.open([';
 							}
 
@@ -523,7 +523,7 @@ class Main
 								}
 
 								echo '<li class="'.$li_class.'">';
-								echo Functions::filter_image_url( '<a alt="'. esc_attr( $gallery_item['alt_text'] ).'" class="gallery_product_'.$product_id.' gallery_product_'.$product_id.'_'.$idx.'" title="'. esc_attr( $gallery_item['caption_text'] ).'" rel="gallery_product_'.$product_id.'" href="'.$image_single_url.'">', array( $product_id, $img_id, '', '' ), true );
+								echo Functions::filter_image_url( '<a alt="'. esc_attr( $gallery_item['alt_text'] ).'" class="gallery_product_'.$product_id.' gallery_product_'.$product_id.'_'.$idx.'" title="'. esc_attr( $gallery_item['caption_text'] ).'" rel="gallery_product_'.$product_id.'" a3-item="1" href="'.$image_single_url.'">', array( $product_id, $img_id, '', '' ), true );
 								echo Functions::filter_image_url( '<img
 								org-width="'. esc_attr( $gallery_item['single']['width'] ).'"
 								org-height="'. esc_attr( $gallery_item['single']['height'] ).'"
