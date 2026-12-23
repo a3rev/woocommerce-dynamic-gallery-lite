@@ -8,6 +8,11 @@
 // Copyright 2019 fancyApps
 //
 // ==================================================
+// Wait until the page is ready, and leave the page to another fancyBox 3 if it has one
+jQuery(function ($) {
+if ($.fancybox && parseInt($.fancybox.version, 10) >= 3) {
+  return;
+}
 (function (window, document, $, undefined) {
   "use strict";
 
@@ -19,15 +24,6 @@
   // =========================================
 
   if (!$) {
-    return;
-  }
-
-  // Check if fancyBox is already initialized
-  // ========================================
-
-  if ($.fn.fancybox) {
-    console.info("fancyBox already initialized");
-
     return;
   }
 
@@ -3388,22 +3384,6 @@
     return this;
   };
 
-  // Self initializing plugin for all elements having `data-fancybox` attribute
-  // ==========================================================================
-
-  $D.on("click.fb-start", "[data-fancybox]", _run);
-
-  // Enable "trigger elements"
-  // =========================
-
-  $D.on("click.fb-start", "[data-fancybox-trigger]", function (e) {
-    $('[data-fancybox="' + $(this).attr("data-fancybox-trigger") + '"]')
-      .eq($(this).attr("data-fancybox-index") || 0)
-      .trigger("click.fb-start", {
-        $trigger: $(this)
-      });
-  });
-
   // Track focus event for better accessibility styling
   // ==================================================
   (function () {
@@ -5426,18 +5406,6 @@
     };
   }
 
-  // Trigger click evnt on links to open new fancyBox instance
-  function triggerFromUrl(url) {
-    if (url.gallery !== "") {
-      // If we can find element matching 'data-fancybox' atribute,
-      // then triggering click event should start fancyBox
-      $("[data-fancybox='" + $.escapeSelector(url.gallery) + "']")
-        .eq(url.index - 1)
-        .trigger('focus')
-        .trigger("click.fb-start");
-    }
-  }
-
   // Get gallery name from current instance
   function getGalleryID(instance) {
     var opts, ret;
@@ -5549,7 +5517,7 @@
       }
     });
 
-    // Check if need to start/close after url has changed
+    // Check if need to close after url has changed
     $(window).on("hashchange.fb", function () {
       var url = parseUrl(),
         fb = null;
@@ -5576,17 +5544,8 @@
 
           fb.close();
         }
-      } else if (url.gallery !== "") {
-        triggerFromUrl(url);
       }
     });
-
-    // Check current hash and trigger click event on matching element to start fancyBox, if needed
-    setTimeout(function () {
-      if (!$.fancybox.getInstance()) {
-        triggerFromUrl(parseUrl());
-      }
-    }, 50);
   });
 })(window, document, jQuery);
 // ==========================================================================
@@ -5630,3 +5589,4 @@
     }
   });
 })(document, jQuery);
+});

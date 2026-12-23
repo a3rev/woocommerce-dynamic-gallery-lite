@@ -126,6 +126,10 @@ class Gallery_Styles extends FrameWork\Admin_UI
 	/* Process when clean on deletion option is un selected */
 	/*-----------------------------------------------------------------------------------*/
 	public function after_save_settings() {
+		if ( ! isset( $_POST['bt_save_settings'] ) ) return;
+
+		check_admin_referer( 'save_settings_' . $this->plugin_name );
+
 		if ( isset( $_POST['bt_save_settings'] ) && isset( $_POST[WOO_DYNAMIC_GALLERY_PREFIX.'reset_thumbnails_activate'] ) ) {
 			delete_option( WOO_DYNAMIC_GALLERY_PREFIX.'reset_thumbnails_activate' );
 			\A3Rev\WCDynamicGallery\Functions::reset_thumbnails_activate();			
@@ -837,7 +841,7 @@ $(document).ready(function() {
 		$popup_gallery = get_option( WOO_DYNAMIC_GALLERY_PREFIX.'popup_gallery' );
 		if ( 'fb' == $popup_gallery ) {
 			wp_enqueue_style( 'woocommerce_fancybox_styles' );
-			wp_enqueue_script( 'fancybox' );
+			wp_enqueue_script( 'a3-dgallery-fancybox' );
 		} elseif ( 'colorbox' == $popup_gallery  ) {
 			wp_enqueue_style( 'a3_colorbox_style' );
 			wp_enqueue_script( 'colorbox_script' );
