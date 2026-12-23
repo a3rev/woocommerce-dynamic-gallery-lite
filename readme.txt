@@ -138,7 +138,7 @@ You can use this plugin only when you have installed the WooCommerce plugin.
 
 == Changelog ==
 
-= 3.6.3 - 2026/12/21 =
+= 3.6.3 - 2026/12/23 =
 * This maintenance release has security hardening - please run this update now.
 * Security - Tightened input and permission checks on the settings pages, the gallery and the gallery widget
 * Security - Image captions are now cleaned and escaped in the gallery and the pop-up. Bold text and links in captions show in the gallery as before
